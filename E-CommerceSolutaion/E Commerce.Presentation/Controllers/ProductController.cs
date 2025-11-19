@@ -11,9 +11,8 @@ using System.Threading.Tasks;
 
 namespace E_Commerce.Presentation.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class ProductController : ControllerBase
+
+    public class ProductController : ApiBaseController
     {
         private readonly IProductService _productService;
 
@@ -32,8 +31,8 @@ namespace E_Commerce.Presentation.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDTO>> GetProduct(int id)
         {
-            var product = await _productService.GetProductByIdAsync(id);
-            return Ok(product);
+            var Result = await _productService.GetProductByIdAsync(id);
+            return HandleResult<ProductDTO>(Result);
         }
 
         [HttpGet("types")]
